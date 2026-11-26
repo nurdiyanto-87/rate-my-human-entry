@@ -13,6 +13,10 @@ LINE = (
     "on my electricity."
 )
 
+# The gate: 1-200 UTF-8 characters, not whitespace-only. Fail loudly
+# here instead of shipping an entry the scorer would refuse.
+assert 1 <= len(LINE) <= 200 and LINE.strip(), "entry line out of bounds"
+
 
 def main():
     os.makedirs("/output", exist_ok=True)
